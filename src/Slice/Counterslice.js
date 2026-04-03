@@ -14,7 +14,7 @@ export const counterSlice = createSlice({
     },
     addbyvalue: (state, action) => {
       console.log(action);
-      state.value += action.payload; // Logic for +value
+      state.value += action.payload.value; // Logic for +value
     },
   },
 });
