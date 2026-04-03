@@ -1,0 +1,58 @@
+const products = [
+  {
+    id: "p1",
+    title: "Wireless Headphones",
+    price: 1999,
+    category: "electronics",
+    image: "https://via.placeholder.com/150",
+    stock: 10,
+    rating: 4.5,
+  },
+  {
+    id: "p2",
+    title: "Gaming Mouse",
+    price: 799,
+    category: "electronics",
+    image: "https://via.placeholder.com/150",
+    stock: 15,
+    rating: 4.2,
+  },
+  {
+    id: "p3",
+    title: "Men's T-Shirt",
+    price: 499,
+    category: "fashion",
+    image: "https://via.placeholder.com/150",
+    stock: 25,
+    rating: 4.0,
+  },
+  {
+    id: "p4",
+    title: "Running Shoes",
+    price: 2499,
+    category: "fashion",
+    image: "https://via.placeholder.com/150",
+    stock: 8,
+    rating: 4.6,
+  },
+  {
+    id: "p5",
+    title: "Smart Watch",
+    price: 2999,
+    category: "electronics",
+    image: "https://via.placeholder.com/150",
+    stock: 12,
+    rating: 4.3,
+  },
+  {
+    id: "p6",
+    title: "Backpack",
+    price: 999,
+    category: "accessories",
+    image: "https://via.placeholder.com/150",
+    stock: 20,
+    rating: 4.1,
+  },
+];
+
+export default products;
