@@ -1,4 +1,4 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, current } from "@reduxjs/toolkit";
 
 export const cartSlice = createSlice({
   name: "cart",
@@ -8,23 +8,30 @@ export const cartSlice = createSlice({
   reducers: {
     addtocart: (state, action) => {
       const item = action.payload;
-
-      //   console.log(state.value);
-      let existing = state.value.find((i) => i.id == item.id);
-
+      var existing = state.value.find((x) => x.id === item.id);
       if (existing) {
         existing.qty += 1;
-
-        state.value.push([...state.value, { existing }]);
       } else {
-        state.value.push([...state.value, { item }]);
+        state.value.push({ ...item });
       }
+    },
+    removefromcart: (state, action) => {
+      const item = action.payload;
 
-      console.log(state.value);
+      state.value = state.value.filter((cartItem) => cartItem.id != item.id);
+    },
+    decreaseqty: (state, action) => {
+      const item = action.payload;
+      var existing = state.value.find((x) => x.id === item.id);
+      existing.qty -= 1;
+
+      if (existing.qty <= 0) {
+        state.value = state.value.filter((cartItem) => cartItem.id != item.id);
+      }
     },
   },
 });
 
-export const { addtocart } = cartSlice.actions;
+export const { addtocart, removefromcart, decreaseqty } = cartSlice.actions;
 
 export default cartSlice.reducer;
